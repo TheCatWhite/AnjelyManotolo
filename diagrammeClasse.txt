@@ -1,0 +1,169 @@
+ donne toutes les attributs que j' aurais besoin
+
+Pour construire une base de données robuste et cohérente pour votre projet "Anjely Manotolo" (en respectant votre besoin de gérer les notes par matière, les critères d'admission multiples et les dossiers), voici la liste complète et structurée de tous les attributs nécessaires par classe.
+1. Utilisateurs & Héritage
+
+    User (Classe abstraite/base)
+
+        id : Clé primaire (UUID ou entier).
+
+        email : Chaîne de caractères (unique).
+
+        password : Chaîne de caractères (hash).
+
+        role : Enumération (ETUDIANT, UNIVERSITE, ADMIN).
+
+        date_creation : Date.
+
+2. Gestion de l'Étudiant et de son Dossier
+
+    Etudiant (hérite de User)
+
+        nom : Chaîne.
+
+        prenom : Chaîne.
+
+        date_naissance : Date.
+
+        telephone : Chaîne.
+
+        adresse : Chaîne.
+
+    NoteMatiere
+
+        id : Clé primaire.
+
+        nom_matiere : Chaîne (ex: "Mathématiques", "Français").
+
+        valeur : Float (note sur 20).
+
+        coefficient : Entier.
+
+    Dossier
+
+        id : Clé primaire.
+
+        url_releve_bac : String (path vers fichier).
+
+        url_releves_trimestres : String (path vers fichier).
+
+        url_cin : String (path vers fichier).
+
+        date_upload : Date.
+
+3. Gestion des Universités et Formations
+
+    Universite (hérite de User)
+
+        nom : Chaîne.
+
+        description : Texte long.
+
+        email_responsable : Chaîne.
+
+        ville : Chaîne.
+
+    Formation
+
+        id : Clé primaire.
+
+        nom : Chaîne.
+
+        description : Texte long.
+
+        places_dispo : Entier.
+
+        date_limite_candidature : Date.
+
+    CritereAdmission
+
+        id : Clé primaire.
+
+        matiere_cible : Chaîne.
+
+        note_minimale : Float.
+
+        importance : Entier (pour pondérer l'algorithme).
+
+4. Suivi des Candidatures
+
+    Candidature
+
+        id : Clé primaire.
+
+        date_soumission : DateTime.
+
+        statut : Enumération (EN_ATTENTE, ACCEPTEE, REFUSEE).
+
+        message_motivation : Texte.
+
+Résumé pour votre implémentation
+
+Pour que votre système soit cohérent, voici comment relier ces attributs :
+
+    Recommandation d'étudiant : L'université filtre via CritereAdmission (ex: note_minimale 14 en "Maths") et le système compare avec les NoteMatiere des Etudiant inscrits.
+
+    Dossier unique : L'attribut url_... dans la classe Dossier centralise les preuves de l'étudiant. Chaque Candidature pointe vers un Dossier pour permettre à l'université de consulter les pièces jointes spécifiques à la demande.
+
+    Héritage : Tous les utilisateurs partagent les mêmes attributs de connexion (User), tandis que les spécialisations (Etudiant/Universite) portent les attributs métiers.
+
+Avez-vous besoin que je génère le code SQL pour créer ces tables, ou préférez-vous rester sur la structure du diagramme pour l'instant ?
+
+et aussi les methodes à l' intérieurs
+
+Pour compléter votre diagramme de classe, voici les méthodes essentielles pour chaque classe. Ces méthodes encapsulent la logique métier nécessaire pour que votre application fonctionne conformément aux fonctionnalités avancées (recommandations bidirectionnelles, critères multiples, gestion de dossiers).
+1. Utilisateurs & Système
+
+    User (Classe de base)
+
+        login() : Authentification de l'utilisateur.
+
+        logout() : Déconnexion.
+
+        updateProfile() : Mise à jour des informations personnelles.
+
+    SystemeRecommandation
+
+        calculerScoreMatching(Etudiant, Formation) : Calcule l'adéquation entre un profil étudiant et une formation.
+
+        getSuggestionsFiliere(Etudiant) : Retourne la liste des formations les mieux adaptées.
+
+        getSuggestionsCandidats(Formation) : Retourne la liste des étudiants les plus pertinents pour une formation.
+
+2. Gestion de l'Étudiant et de son Dossier
+
+    Etudiant
+
+        addNote(matiere, valeur, coeff) : Ajoute ou met à jour une note par matière.
+
+        getMoyennePonderee() : Calcule la moyenne basée sur les coefficients des matières.
+
+        soumettreCandidature(formation_id, dossier_id) : Création d'un lien candidature/dossier.
+
+    Dossier
+
+        validerCompletude() : Vérifie que tous les documents (BAC, CIN, etc.) sont présents.
+
+        getStatutVerification() : Retourne si le dossier est complet/conforme.
+
+3. Gestion des Universités et Formations
+
+    Universite
+
+        creerFormation(nom, description, places) : Publication d'une nouvelle offre.
+
+        definirCritereAdmission(formation_id, matiere, note_min) : Ajout d'un prérequis technique.
+
+        gererCandidature(candidature_id, decision) : Action pour accepter ou refuser un étudiant.
+
+    Formation
+
+        estComplete() : Vérifie si le nombre de places disponibles est atteint.
+
+        getCandidatsClasse() : Retourne la liste des candidatures triées par score de recommandation.
+
+    Candidature
+
+        changerStatut(nouveau_statut) : Transition d'état (En attente -> Accepté/Refusé).
+
+        getDossierAssocie() : Récupère les pièces jointes liées à cette demande.

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fianarako - Cahier des charges initial</title>
+
+<style>
+body {
+    font-family: "Times New Roman", serif;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    color: #000;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    border-bottom: 1px solid #000;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+h3 {
+    margin-top: 20px;
+}
+
+p {
+    text-align: justify;
+}
+
+ul {
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<h2>Nom: RAMAROSON RAKOTONIRAINY</h2>
+<h2>Prenom: Avotra Ryan</h2>
+<h2>NIE: SE20240134</h2>
+<h1>CAHIER DES CHARGES " Anjely Manotolo "</h1>
+
+
+<h2>1. Présentation du projet</h2>
+<p>
+Fianarako est une application numérique visant à améliorer l’orientation universitaire des élèves à Madagascar. 
+Elle permet aux universités de publier leurs formations de gagner plus de visibliliter et aux étudiants de rechercher, candidater et suivre leurs dossiers.
+</p>
+
+<h2>2. Objectifs du système</h2>
+<ul>
+<li>Centraliser les informations des universités et formations</li>
+<li>Faciliter les candidatures des étudiants</li>
+<li>Permettre aux universités de gérer les candidatures</li>
+<li>Proposer un système de recommandation de filières</li>
+</ul>
+
+<h2>3. Acteurs du système</h2>
+<ul>
+<li><strong>Étudiant :</strong> recherche des formations et postule</li>
+<li><strong>Université :</strong> publie des formations et traite les candidatures</li>
+<li><strong>Administrateur:</strong>gère les Étudiants , les Univérsités et consulte les stats et les rapports</li>
+</ul>
+
+<h2>4. Fonctionnalités principales</h2>
+
+<h3>4.1 Gestion des universités</h3>
+<ul>
+<li>Inscription d’une université</li>
+<li>Ajout et modification des informations :
+    <ul>
+        <li>Description</li>
+        <li>Nombre de places disponibles</li>
+        <li>Critères de candidature</li>
+        <li>Email du responsable</li>
+    </ul>
+</li>
+<li>Ajout, modification et suppression de formations</li>
+</ul>
+
+<h3>4.2 Gestion des étudiants</h3>
+<ul>
+<li>Inscription des étudiants</li>
+<li>Saisie des informations personnelles</li>
+<li>Saisie des notes du baccalauréat</li>
+</ul>
+
+<h3>4.3 Gestion des dossiers</h3>
+<ul>
+<li>Upload des documents :
+    <ul>
+        <li>Relevé de notes du bac</li>
+        <li>Relevés des trimestres</li>
+        <li>Carte d’identité (CIN)</li>
+    </ul>
+</li>
+<li>Téléchargement des dossiers par les universités</li>
+</ul>
+
+<h3>4.4 Recherche</h3>
+<ul>
+<li>Recherche de formations</li>
+<li>Recherche d’universités</li>
+</ul>
+
+<h3>4.5 Candidature</h3>
+<ul>
+<li>Postuler à une formation</li>
+<li>Suivre l’état de la candidature :
+    <ul>
+        <li>En attente</li>
+        <li>Acceptée</li>
+        <li>Refusée</li>
+    </ul>
+</li>
+</ul>
+
+<h3>4.6 Système de recommandation</h3>
+<ul>
+<li>Analyse des notes du baccalauréat</li>
+<li>Classement des formations selon plusieurs critères</li>
+<li>Suggestion des filières adaptées à l’étudiant</li>
+<li>,Suggestion des étudiants pour les chaques formations</li>
+</ul>
+
+
+<h2>4-7. Scénarios utilisateur</h2>
+
+<h3>Scénario 1 : Inscription d’un étudiant</h3>
+<p>
+Un étudiant accède à l’application, crée un compte en renseignant ses informations personnelles et ses notes du baccalauréat. 
+Une fois inscrit, il peut accéder aux différentes fonctionnalités de la plateforme.
+</p>
+
+<h3>Scénario 2 : Recherche et candidature</h3>
+<p>
+L’étudiant recherche une formation ou une université via le moteur de recherche. 
+Il consulte les détails d’une formation, puis décide de candidater en envoyant son dossier. 
+La candidature est enregistrée avec un statut "en attente".
+</p>
+
+<h3>Scénario 3 : Suivi de candidature</h3>
+<p>
+L’étudiant se connecte à son compte et consulte la liste de ses candidatures. 
+Il peut voir leur état : en attente, acceptée ou refusée.
+</p>
+
+<h3>Scénario 4 : Gestion par une université</h3>
+<p>
+Une université se connecte à la plateforme, publie une formation et définit ses critères. 
+Elle consulte les candidatures reçues, télécharge les dossiers et décide d’accepter ou refuser les candidats.
+</p>
+
+<h3>Scénario 5 : Recommandation</h3>
+<p>
+L’étudiant saisit ses notes du baccalauréat. 
+Le système analyse ces données et propose une liste de formations adaptées, classées par pertinence.
+</p>
+
+<h2>5. Règles métier</h2>
+<ul>
+<li>Un étudiant ne peut postuler qu’une seule fois à une même formation</li>
+<li>Une formation possède un nombre limité de places</li>
+<li>Une candidature possède un statut</li>
+<li>Une université peut accepter ou refuser une candidature</li>
+</ul>
+
+
+
+<h2>6. Contraintes techniques</h2>
+<ul>
+<li>Application accessible sur smartphone pour l'étudiants</li>
+<li>Interface simple et intuitive</li>
+<li>Sécurité des données utilisateurs</li>
+</ul>
+
+<h2>7. Version initiale (MVP)</h2>
+<ul>
+<li>Inscription (étudiant / université)</li>
+<li>Consultation des formations</li>
+<li>Candidature</li>
+<li>Suivi des candidatures</li>
+</ul>
+
+<h2>8. Évolutions futures</h2>
+<ul>
+<li>Amélioration de l’algorithme de recommandation (score pondérés)</li>
+<li>Notifications email</li>
+<li>Classement des universités</li>
+</ul>
+
+<h2>9. Livrables attendus</h2>
+<ul>
+<li>Base de données</li>
+<li>Interface utilisateur Simple</li>
+<li>Documentation technique</li>
+</ul>
+
+<h2>10. Technologies :</h2>
+<ul>
+    <li>Backend : Django</li>
+    <li>Next.js </li>
+    <li>BDD : Sqlite3 / Postgresql</li>
+    <li>Mobile : React expo</li>
+</ul>
+
+</body>
+</html>
